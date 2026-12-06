@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT PAGE TITLE + SEARCH DESCRIPTION HERE -->
+<title>SOK PANHA | Creative Media Producer &amp; Digital Creator</title>
+<meta name="description" content="Photography, filmmaking, design, 3D and web development by SOK PANHA, Cambodia.">
+<!-- FONTS: to change fonts, edit this link AND --font-main in style.css -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+
+<!-- ==============================
+     NAVIGATION (sticky)
+     Edit menu names and #links here. Each #link must match a section id below.
+     Mobile menu uses a CSS-only checkbox (no JavaScript).
+================================== -->
+<header class="nav">
+  <!-- CHANGE YOUR LOGO TEXT HERE -->
+  <a class="logo" href="#top">SOK PANHA<span>.</span></a>
+  <input type="checkbox" id="nav-toggle" class="nav__check" aria-label="Toggle menu">
+  <label for="nav-toggle" class="nav__burger" aria-hidden="true"><i></i><i></i><i></i></label>
+  <nav class="nav__links">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn--solid nav__cta" href="#contact">Let's Talk</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ==============================
+     HERO SECTION
+     Edit your headline, subtitle, name and title here.
+================================== -->
+<section class="hero">
+  <!-- CHANGE HERO BACKGROUND IMAGE HERE (or edit --hero-image in style.css) -->
+  <img class="hero__bg" src="./images/photography/banner.jpg" alt="">
+  <div class="hero__content">
+    <p class="hero__name">SOK PANHA &mdash; Creative Media Producer &amp; Digital Creator</p>
+    <!-- EDIT HEADLINE: each <span> is one line, revealed one after another -->
+    <h1 class="hero__title">
+      <span>Creative minds.</span>
+      <span>Powerful stories.</span>
+      <span class="outline">Visual experiences.</span>
+    </h1>
+    <p class="hero__sub">I create visual experiences through photography, filmmaking, design, 3D artistry, and digital development.</p>
+    <div class="hero__btns">
+      <a class="btn btn--solid" href="#portfolio">View My Work</a>
+      <a class="btn btn--line" href="#contact">Let's Collaborate</a>
+    </div>
+  </div>
+  <a class="scroll" href="#about" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ==============================
+     SERVICES TICKER (CSS-only scrolling strip)
+     EDIT THE WORDS HERE. Keep both groups identical so the loop is seamless.
+     CHANGE SPEED: edit --ticker-speed in style.css.
+================================== -->
+<!-- <div class="marquee" aria-label="Services">
+  <div class="marquee__track">
+    <div class="marquee__group"><span>Photography</span><span>Videography</span><span>Graphic Design</span><span>Video Editing</span><span>Blender 3D</span><span>Web Development</span><span>Media Production</span></div>
+    <div class="marquee__group" aria-hidden="true"><span>Photography</span><span>Videography</span><span>Graphic Design</span><span>Video Editing</span><span>Blender 3D</span><span>Web Development</span><span>Media Production</span></div>
+  </div>
+</div> -->
+
+<!-- ==============================
+     ABOUT SECTION
+================================== -->
+<section id="about" class="section about">
+  <div class="about__media">
+    <!-- CHANGE YOUR PROFILE IMAGE HERE (portrait, about 4:5) -->
+    <img src="./images/photography/Nha.jpg" alt="Portrait of SOK PANHA" loading="lazy">
+  </div>
+  <div class="about__text">
+    <h2 class="h2">Turning ideas into visual experiences.</h2>
+    <p>I am a multidisciplinary creative professional passionate about transforming ideas into meaningful visual experiences. From capturing powerful moments through photography and cinematography to creating impactful designs, cinematic edits, 3D visuals, and modern websites, I bring creativity and technical expertise together.</p>
+    <!-- EDIT YOUR SHORT BIOGRAPHY HERE -->
+    <p>Based in Cambodia, I work with brands, events and individuals to plan, shoot and finish projects from first idea to final delivery.</p>
+    <!-- EDIT YOUR NUMBERS HERE -->
+    <dl class="stats">
+      <div><dt>2+</dt><dd>Years of experience</dd></div>
+      <div><dt>99+</dt><dd>Projects completed</dd></div>
+      <div><dt>30+</dt><dd>Clients served</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ==============================
+     SERVICES SECTION
+     To add a service: copy one <article class="service"> block.
+================================== -->
+<section id="services" class="section">
+  <h2 class="h2">What I do</h2>
+  <div class="services">
+    <article class="service"><span class="service__icon">&#9654;</span><h3>Media Production</h3><p>Complete creative production, planning, and visual storytelling.</p></article>
+    <article class="service"><span class="service__icon">&#9678;</span><h3>Photography</h3><p>Professional event, portrait, commercial, and product photography.</p></article>
+    <article class="service"><span class="service__icon">&#9635;</span><h3>Videography &amp; Cinematography</h3><p>Cinematic filming, event coverage, commercials, and storytelling.</p></article>
+    <article class="service"><span class="service__icon">&#9670;</span><h3>Graphic Design</h3><p>Branding, advertising, social media graphics, and visual identity.</p></article>
+    <article class="service"><span class="service__icon">&#9776;</span><h3>Video Editing</h3><p>Professional editing, color grading, motion graphics, and post-production.</p></article>
+    <!-- <article class="service"><span class="service__icon">&#9651;</span><h3>Blender 3D</h3><p>3D modeling, product visualization, rendering, and animation.</p></article> -->
+    <!-- <article class="service"><span class="service__icon">&lt;/&gt;</span><h3>Website Development</h3><p>Modern, responsive, and visually attractive website creation.</p></article> -->
+  </div>
+</section>
+
+<!-- ==============================
+     FEATURED PORTFOLIO
+     CSS-only filter: the radio buttons below drive which items show.
+     Each item has data-cat="..." matching one of: photo video design edit blender web
+     TO ADD A PROJECT: copy one <article class="item"> block, change data-cat, image, text.
+================================== -->
+<section id="portfolio" class="section portfolio">
+  <h2 class="h2">Featured work</h2>
+
+  <input type="radio" name="f" id="f-all" checked>
+  <input type="radio" name="f" id="f-photo">
+  <input type="radio" name="f" id="f-video">
+  <input type="radio" name="f" id="f-design">
+  <input type="radio" name="f" id="f-edit">
+  <input type="radio" name="f" id="f-blender">
+  <input type="radio" name="f" id="f-web">
+
+  <!-- SUB-CATEGORY RADIOS (second-level filters). Must stay BEFORE the .tabs and .grid blocks. -->
+  <!-- Photography sub-categories -->
+  <input type="radio" name="ps" id="p-all" checked>
+  <!-- Graphic Design / Poster sub-categories -->
+  <input type="radio" name="ds" id="d-all" checked>
+
+  <div class="tabs">
+    <label for="f-all">All Projects</label>
+    <label for="f-photo">Photography</label>
+    <!-- <label for="f-video">Videography</label> -->
+    <label for="f-design">Graphic Design</label>
+    <label for="f-edit">Video Editing</label>
+    <!-- <label for="f-blender">Blender 3D</label>
+    <label for="f-web">Website Design</label> -->
+  </div>
+
+  <!-- PHOTOGRAPHY SUB-TABS (only visible when "Photography" is selected).
+       TO ADD ONE: add a radio above, a label here, and one hide-rule + one active-rule in style.css section 8b. -->
+  <div class="tabs tabs--sub tabs--photo" aria-label="Photography categories">
+    <label for="p-all">All Photos</label>
+    <a class="tab-link" href="events.html">Events &rarr;</a>
+    <a class="tab-link" href="weddings.html">Weddings &rarr;</a>
+    <a class="tab-link" href="photoshoots.html">Photoshoots &rarr;</a>
+    <a class="tab-link" href="photography-products.html">Products &rarr;</a>
+    <a class="tab-link" href="sports.html">Sports &rarr;</a>
+    <a class="tab-link" href="behind-the-scenes.html">Behind the Scenes &rarr;</a>
+  </div>
+
+  <!-- POSTER SUB-TABS (only visible when "Graphic Design" is selected) -->
+  <div class="tabs tabs--sub tabs--design" aria-label="Poster categories">
+    <label for="d-all">All Posters</label>
+    <a class="tab-link" href="national-holidays.html">National Holidays &rarr;</a>
+    <a class="tab-link" href="poster-products.html">Products &rarr;</a>
+    <a class="tab-link" href="buildings.html">Buildings &rarr;</a>
+    <a class="tab-link" href="recruitment.html">Recruitment &rarr;</a>
+    <a class="tab-link" href="hospitals.html">Hospitals &rarr;</a>
+    <a class="tab-link" href="general.html">Generals &rarr;</a>
+  </div>
+
+  <!-- ALL PROJECTS = one cover image per category. Click a cover to open that category.
+       TO CHANGE A COVER: edit the src below. Labels use for="f-xxx" to switch the filter (CSS-only). -->
+  <div class="covers">
+    <label class="cover" for="f-photo"><img src="./images/1.jpg" alt="Photography" loading="lazy"><span class="cover__info"><h3>Photography</h3><small>View photos &rarr;</small></span></label>
+    <label class="cover" for="f-design"><img src="./images/2.jpg" alt="Graphic Design" loading="lazy"><span class="cover__info"><h3>Graphic Design</h3><small>View posters &rarr;</small></span></label>
+    <label class="cover" for="f-edit"><img src="./Video/1.jpg" alt="Video Editing" loading="lazy"><span class="cover__info"><h3>Video Editing</h3><small>View videos &rarr;</small></span></label>
+    <!-- <label class="cover" for="f-blender"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=70" alt="Blender 3D" loading="lazy"><span class="cover__info"><h3>Blender 3D</h3><small>View 3D work &rarr;</small></span></label> -->
+    <!-- <label class="cover" for="f-web"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="Website Design" loading="lazy"><span class="cover__info"><h3>Website Design</h3><small>View websites &rarr;</small></span></label> -->
+  </div>
+
+  <div class="grid">
+    <!-- ==========================================================
+         HOW TO ADD MORE PHOTOS / POSTERS (easy way)
+         Scroll down to the section you want, e.g. "PHOTOGRAPHY > EVENTS".
+         Copy ONE line that starts with <article ...> and paste it under the last one.
+         Change only these 3 things in that line:
+           1. the number in id="ev-02" and href="#ev-02"  (must be unique, e.g. ev-03, ev-04 ...)
+           2. src="images/photography/events/02.jpg"      (your photo file)
+           3. alt="..."                                    (short description)
+         Tile shape (optional): class="item" (normal) | "item tall" | "item big"
+         Title on hover (optional): add this just before the Close link:
+           <div class="item__info"><h3>Title</h3><small>Photography</small></div>
+         Ready-made lines for every category (50 each) are in templates.txt.
+         ========================================================== -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <article class="item big" id="work-01" data-cat="photo" data-sub="photoshoots">
+      <a class="item__link" href="#work-01" aria-label="Open Golden Hour Portraits"></a>
+      <img src="./images/photography/behindthescenes/2.jpg" alt="Golden Hour Portraits" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Golden Hour Portraits</h3><small>Photography &middot; Photoshoots</small><p>Portrait series shot on location.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article>
+    
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item tall" id="work-02" data-cat="video">
+      <a class="item__link" href="#work-02" aria-label="Open City Nights"></a>
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="City Nights" loading="lazy" decoding="async">
+      <div class="item__info"><h3>City Nights</h3><small>Videography</small><p>Cinematic short film.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-03" data-cat="design">
+      <a class="item__link" href="#work-03" aria-label="Open Brand Identity"></a>
+      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=800&q=70" alt="Brand Identity" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Brand Identity</h3><small>Graphic Design</small><p>Logo and visual system.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-04" data-cat="edit">
+      <a class="item__link" href="#work-04" aria-label="Open Event Highlights"></a>
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=70" alt="Event Highlights" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Event Highlights</h3><small>Video Editing</small><p>Color graded recap film.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item big" id="work-05" data-cat="blender">
+      <a class="item__link" href="#work-05" aria-label="Open Product Render"></a>
+      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=70" alt="Product Render" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Product Render</h3><small>Blender 3D</small><p>Studio-lit 3D product visual.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a> -->
+    <!-- </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-06" data-cat="web">
+      <a class="item__link" href="#work-06" aria-label="Open Studio Website"></a>
+      <img src="./images/posters/nationalholidays/1.jpg" alt="Studio Website" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Studio Website</h3><small>Website Design</small><p>Responsive business site.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <article class="item" id="work-07" data-cat="photo">
+      <a class="item__link" href="#work-07" aria-label="Open Cambodia Landscapes"></a>
+      <img src="./images/photography/photoshoots/40.jpg" alt="Cambodia Landscapes" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Cambodia Landscapes</h3><small>Photography</small><p>Travel and landscape work.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article>
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <article class="item tall" id="work-08" data-cat="design" data-sub="holidays">
+      <a class="item__link" href="#work-08" aria-label="Open Poster Series"></a>
+      <img src="./images/posters/nationalholidays/1.jpg" alt="Poster Series" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Poster Series</h3><small>Poster &middot; National Holidays</small><p>Posters and print layouts.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article>
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-09" data-cat="video">
+      <a class="item__link" href="#work-09" aria-label="Open Brand Commercial"></a>
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="Brand Commercial" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Brand Commercial</h3><small>Videography</small><p>30-second ad for a local brand.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-10" data-cat="blender">
+      <a class="item__link" href="#work-10" aria-label="Open Abstract Loop"></a>
+      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=70" alt="Abstract Loop" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Abstract Loop</h3><small>Blender 3D</small><p>Looping 3D animation.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item" id="work-11" data-cat="edit">
+      <a class="item__link" href="#work-11" aria-label="Open Music Video Edit"></a> -->
+      <!-- <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="Music Video Edit" loading="lazy" decoding="async"> -->
+       
+<article class="item" id="work-11" data-cat="edit">
+ <a class="item__link"
+   href="./Video/VH.html"
+   aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="./Video/Screenshot 2026-12-05 232208.png">
+    <source src="./Video/VH/VH.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-12" data-cat="edit">
+  <a class="item__link" href="#work-12"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/2.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-13" data-cat="edit">
+  <a class="item__link" href="#work-13"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/3.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-14" data-cat="edit">
+  <a class="item__link" href="#work-14"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/4.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-15" data-cat="edit">
+  <a class="item__link" href="#work-15"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/5.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-16" data-cat="edit">
+  <a class="item__link" href="#work-16"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/6.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-17" data-cat="edit">
+  <a class="item__link" href="#work-17"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/7.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-18" data-cat="edit">
+  <a class="item__link" href="#work-18"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/8.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-19" data-cat="edit">
+  <a class="item__link" href="#work-19"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/9.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-20" data-cat="edit">
+  <a class="item__link" href="#work-20"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/10.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-21" data-cat="edit">
+  <a class="item__link" href="#work-21"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/11.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-22" data-cat="edit">
+  <a class="item__link" href="#work-22"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/12.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-23" data-cat="edit">
+  <a class="item__link" href="#work-23"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/13.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-24" data-cat="edit">
+  <a class="item__link" href="#work-24"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/14.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-25" data-cat="edit">
+  <a class="item__link" href="#work-25"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/15.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-26" data-cat="edit">
+  <a class="item__link" href="#work-26"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/16.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work-27" data-cat="edit">
+  <a class="item__link" href="#work-27"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/17.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+   
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+<article class="item" id="work28" data-cat="edit">
+  <a class="item__link" href="#work-28"
+     aria-label="Open Music Video Edit"></a>
+
+  <video
+    class="item__video"
+    autoplay
+    muted
+    controls
+    loop
+    playsinline
+    preload="metadata"
+    poster="images/video-thumbnail.jpg">
+    <source src="./Video/VH/18.mp4" type="video/mp4">
+  </video>
+
+  <div class="item__info">
+    
+    <small>Video Editing</small>
+    <p>Cut, grade and motion graphics.</p>
+  </div>
+
+  <a class="item__close" href="#portfolio">
+    Close &times;
+  </a>
+  
+</article>
+
+
+      <div class="item__info"><h3>Music Video Edit</h3><small>Video Editing</small><p>Cut, grade and motion graphics.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article>
+    <!-- REPLACE THIS IMAGE WITH YOUR PROJECT IMAGE -->
+    <!-- <article class="item big" id="work-12" data-cat="web">
+      <a class="item__link" href="#work-12" aria-label="Open Portfolio Redesign"></a>
+      <img src="./images/posters/recruitment/Hiring 2.jpg" alt="Portfolio Redesign" loading="lazy" decoding="async">
+      <div class="item__info"><h3>Portfolio Redesign</h3><small>Website Design</small><p>Clean one-page site.</p></div>
+      <a class="item__close" href="#portfolio">Close &times;</a>
+    </article> -->
+    <!-- PHOTOGRAPHY > EVENTS now lives on its own page: events.html (add event photos there) -->
+
+    <!-- ===== PHOTOGRAPHY > WEDDINGS =====  id prefix: wd-  |  folder: images/photography/weddings/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/photography/weddings/01.jpg -->
+    <!-- <article class="item" id="wd-01" data-cat="photo" data-sub="weddings"><a class="item__link" href="#wd-01"></a><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=70" alt="Weddings 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article> -->
+    <!-- PASTE NEW WEDDINGS LINES HERE -->
+
+    <!-- ===== PHOTOGRAPHY > PHOTOSHOOTS =====  id prefix: ps-  |  folder: images/photography/photoshoots/ -->
+    <!-- (Your first item already exists near the top. Paste new Photoshoots lines here.) -->
+    <!-- PASTE NEW PHOTOSHOOTS LINES HERE -->
+
+    <!-- ===== PHOTOGRAPHY > PRODUCTS =====  id prefix: pp-  |  folder: images/photography/products/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/photography/products/01.jpg -->
+    <article class="item" id="pp-01" data-cat="photo" data-sub="products"><a class="item__link" href="#pp-01"></a><img src="./images/photography/photoshoots/57.jpg" alt="Products 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW PRODUCTS LINES HERE -->
+
+    <!-- ===== PHOTOGRAPHY > SPORTS =====  id prefix: sp-  |  folder: images/photography/sports/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/photography/sports/01.jpg -->
+    <article class="item" id="sp-01" data-cat="photo" data-sub="sports"><a class="item__link" href="#sp-01"></a><img src="./images/photography/weddings/3.jpg" alt="Sports 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW SPORTS LINES HERE -->
+
+    <!-- ===== PHOTOGRAPHY > BEHIND THE SCENES =====  id prefix: bt-  |  folder: images/photography/behind-the-scenes/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/photography/behind-the-scenes/01.jpg -->
+    <article class="item" id="bt-01" data-cat="photo" data-sub="bts"><a class="item__link" href="#bt-01"></a><img src="./images/photography/products/6.jpg" alt="Behind the Scenes 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW BEHIND THE SCENES LINES HERE -->
+
+    <!-- ===== POSTER > NATIONAL HOLIDAYS =====  id prefix: hol-  |  folder: images/posters/national-holidays/ -->
+    <!-- (Your first item already exists near the top. Paste new National Holidays lines here.) -->
+    <!-- PASTE NEW NATIONAL HOLIDAYS LINES HERE -->
+
+    <!-- ===== POSTER > PRODUCTS =====  id prefix: pdt-  |  folder: images/posters/products/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/posters/products/01.jpg -->
+    <article class="item tall" id="pdt-01" data-cat="design" data-sub="products"><a class="item__link" href="#pdt-01"></a><img src="./images/posters/nationalholidays/14.jpg" alt="Products 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW PRODUCTS LINES HERE -->
+
+    <!-- ===== POSTER > BUILDINGS =====  id prefix: bld-  |  folder: images/posters/buildings/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/posters/buildings/01.jpg -->
+    <article class="item tall" id="bld-01" data-cat="design" data-sub="buildings"><a class="item__link" href="#bld-01"></a><img src="./images/posters/nationalholidays/2.jpg" alt="Buildings 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW BUILDINGS LINES HERE -->
+
+    <!-- ===== POSTER > RECRUITMENT =====  id prefix: rec-  |  folder: images/posters/recruitment/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/posters/recruitment/01.jpg -->
+        <article class="item tall" id="rec-01" data-cat="design" data-sub="recruitment"><a class="item__link" href="#rec-01"></a><img src="./images/posters/nationalholidays/5.jpg" alt="Recruitment 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <article class="item tall" id="rec-02" data-cat="design" data-sub="recruitment"><a class="item__link" href="#rec-02"></a><img src="./images/posters/hospitals/15.jpg" alt="Recruitment 02" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW RECRUITMENT LINES HERE (full gallery lives in recruitment.html) -->
+
+    <!-- ===== POSTER > HOSPITALS =====  id prefix: hsp-  |  folder: images/posters/hospitals/ -->
+    <!-- SAMPLE: replace src with your own photo, e.g. images/posters/hospitals/01.jpg -->
+    <article class="item tall" id="hsp-01" data-cat="design" data-sub="hospitals"><a class="item__link" href="#hsp-01"></a><img src="./images/posters/hospitals/4.jpg" alt="Hospitals 01" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <article class="item tall" id="hsp-02" data-cat="design" data-sub="general"><a class="item__link" href="#hsp-02"></a><img src="./images/posters/general/12.jpg" alt="Hospitals 02" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <article class="item tall" id="hsp-03" data-cat="design" data-sub="general"><a class="item__link" href="#hsp-03"></a><img src="./images/posters/general/18.jpg" alt="Hospitals 03" loading="lazy"><a class="item__close" href="#portfolio">Close &times;</a></article>
+    <!-- PASTE NEW HOSPITALS LINES HERE -->
+
+  </div>
+</section>
+
+<!-- ==============================
+     SHOWREEL
+     TO USE YOUR OWN VIDEO: change the poster image below, and set href to your
+     video file (showreel.mp4) or a YouTube/Vimeo link.
+================================== -->
+<section class="section showreel">
+  <h2 class="h2">My creative world in motion.</h2>
+  <p class="lead">This is one of the big projects I have worked on<b> Start from Pre-production to final delivery.</b>Enjoy watching!</p>
+  <a class="reel" href="./Video/VH/VH.mp4" target="_blank" rel="noopener" aria-label="Play showreel">
+    <img src="./Video/Screenshot 2026-12-05 232208.png" alt="Showreel thumbnail" loading="lazy">
+    <span class="reel__play"></span>
+  </a>
+</section>
+
+<!-- ==============================
+     SKILLS &amp; TOOLS
+     Change the bar length with style="--lvl:90%".
+================================== -->
+<section id="skills" class="section">
+  <h2 class="h2">Skills &amp; tools</h2>
+  <div class="skills">
+    <div class="group"><h3>Photography</h3>
+      <p class="skill" style="--lvl:95%">Adobe Lightroom</p><p class="skill" style="--lvl:90%">Adobe Photoshop</p></div>
+    <div class="group"><h3>Video Production</h3>
+      <p class="skill" style="--lvl:95%">Adobe Premiere Pro</p><p class="skill" style="--lvl:85%">DaVinci Resolve</p><p class="skill" style="--lvl:80%">Adobe After Effects</p></div>
+    <div class="group"><h3>Graphic Design</h3>
+      <p class="skill" style="--lvl:85%">Adobe Illustrator</p><p class="skill" style="--lvl:90%">Adobe Photoshop</p></div>
+    <!-- <div class="group"><h3>3D</h3><p class="skill" style="--lvl:75%">Blender</p></div>
+    <div class="group"><h3>Web Development</h3>
+      <p class="skill" style="--lvl:85%">HTML</p><p class="skill" style="--lvl:85%">CSS</p></div> -->
+  </div>
+</section>
+
+<!-- ==============================
+     WORK PROCESS (a real sequence, so it is numbered)
+================================== -->
+<section class="section">
+  <h2 class="h2">How I work</h2>
+  <ol class="process">
+    <li><b>01</b><h3>Discover</h3><p>Understanding the client's vision.</p></li>
+    <li><b>02</b><h3>Plan</h3><p>Developing creative concepts.</p></li>
+    <li><b>03</b><h3>Create</h3><p>Producing visual content.</p></li>
+    <li><b>04</b><h3>Refine</h3><p>Editing and perfecting details.</p></li>
+    <li><b>05</b><h3>Deliver</h3><p>Delivering professional results.</p></li>
+  </ol>
+</section>
+
+<!-- ==============================
+     TESTIMONIALS
+     SAMPLE CONTENT: replace names, positions and quotes with real client reviews.
+================================== -->
+<!-- <section class="section"> -->
+  <!-- <h2 class="h2">Kind words</h2>
+  <div class="quotes">
+    SAMPLE TESTIMONIAL: REPLACE -->
+    <!-- <blockquote><p>"Sample feedback: replace this with a real client review."</p> -->
+      <!-- <footer><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=60" alt="" loading="lazy"><cite>[Client Name]<br><small>[Client Position]</small></cite></footer></blockquote> -->
+    <!-- SAMPLE TESTIMONIAL: REPLACE -->
+    <!-- <blockquote><p>"Sample feedback: replace this with a real client review."</p> -->
+      <!-- <footer><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=60" alt="" loading="lazy"><cite>[Client Name]<br><small>[Client Position]</small></cite></footer></blockquote> -->
+    <!-- SAMPLE TESTIMONIAL: REPLACE -->
+    <!-- <blockquote><p>"Sample feedback: replace this with a real client review."</p>
+      <footer><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&h=120&q=60" alt="" loading="lazy"><cite>[Client Name]<br><small>[Client Position]</small></cite></footer></blockquote>
+  </div>
+</section> -->
+
+<!-- ==============================
+     CONTACT
+     Edit email, phone and social links here.
+================================== -->
+<section id="contact" class="section contact">
+  <h2 class="h2 h2--xl">Let's create something amazing.</h2>
+  <p class="lead">Have a project in mind? Let's work together and turn your ideas into something extraordinary.</p>
+  <a class="btn btn--solid btn--lg" href="https://t.me/Shaky_Shot" target="_blank" rel="noopener noreferrer">Let's Talk</a>
+  <ul class="contact__list">
+    <li><a href="mailto:wellcometomyworks@gmail.com">wellcometomyworks@gmail.com</a></li>
+    <li><a href="tel:+855963895831">+855 96 38 95 831</a></li>
+    <li>Cambodia</li>
+  </ul>
+  <ul class="social">
+    <li><a href="https://www.facebook.com/share/1A6xUPhUxc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+
+    <li><a href="https://t.me/Shaky_Shot" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+    
+    <li><a href="https://www.tiktok.com/@thort_leng?_r=1&_t=ZS-9ByiRQjN19z" target="_blank" rel="noopener noreferrer">Tiktok</a> </li>
+  </ul>
+</section>
+</main>
+
+<!-- ==============================
+     FOOTER
+================================== -->
+<footer class="footer">
+  <div><a class="logo" href="#top">SOK PANHA<span>.</span></a>
+    <p>Photography, film, design, 3D and web, made in Cambodia.</p></div>
+  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
+  <nav><a href="https://www.facebook.com/share/1A6xUPhUxc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> <a href="https://t.me/Shaky_Shot" target="_blank" rel="noopener noreferrer">Telegram</a> <a href="https://www.tiktok.com/@thort_leng?_r=1&_t=ZS-9ByiRQjN19z" target="_blank" rel="noopener noreferrer">Tiktok</a></nav>
+  <p class="footer__legal">&copy; 2026 SOK PANHA. All rights reserved. <a href="#top">Back to top &uarr;</a></p>
+</footer>
+
+<!-- Limits "All Photos" and "All Posters" to the first 8 items (change LIMIT to show more). Without JavaScript, all items simply show. -->
+<script>
+(function () {
+  var LIMIT = 8;
+  ['photo', 'design'].forEach(function (cat) {
+    document.querySelectorAll('.grid .item[data-cat="' + cat + '"]').forEach(function (el, i) {
+      if (i >= LIMIT) el.classList.add('is-extra');
+    });
+  });
+})();
+</script>
+</body>
+</html>

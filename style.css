@@ -1,0 +1,562 @@
+/* ==============================
+   1. MAIN COLOR SETTINGS
+   Change the website colors here. Everything else uses these variables.
+================================= */
+:root {
+  --bg: #0A0A0A;          /* primary background */
+  --bg-2: #141414;        /* secondary background (cards, bands) */
+  --text: #FFFFFF;        /* primary text */
+  --muted: #A0A0A0;       /* secondary text */
+  --accent: #C8FF00;      /* accent color */
+  --line: rgba(255,255,255,.14);
+
+  /* ==============================
+     2. TYPOGRAPHY
+     Change the font here (also update the <link> in index.html).
+  ============================== */
+  --font-main: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --fs-hero: clamp(2.6rem, 8.5vw, 7.5rem);   /* EDIT HERO SECTION FONT SIZE HERE */
+  --fs-h2: clamp(2rem, 5vw, 4rem);           /* section headings */
+  --fs-body: clamp(1rem, 1.1vw, 1.125rem);
+
+  /* ==============================
+     3. LAYOUT SETTINGS
+  ============================== */
+  --max: 1280px;                              /* maximum content width */
+  --pad: clamp(1.25rem, 5vw, 4rem);           /* side spacing */
+  --gap: clamp(3.5rem, 9vw, 8rem);            /* space between sections */
+  --nav-h: 72px;
+
+  /* EDIT ANIMATION SPEED HERE (smaller = faster) */
+  --speed: .5s;
+  --reveal: 1s;
+}
+
+/* ==============================
+   RESET + BASE
+================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }   /* smooth scrolling */
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.65 var(--font-main); overflow-x: hidden; }
+img { display: block; max-width: 100%; height: 100%; width: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.02em; }
+.section { max-width: var(--max); margin: 0 auto; padding: var(--gap) var(--pad) 0; }
+.h2 { font-size: var(--fs-h2); font-weight: 700; margin-bottom: 2.5rem; max-width: 16ch; }
+.h2--xl { font-size: clamp(2.4rem, 8vw, 6.5rem); max-width: 14ch; }
+.lead { color: var(--muted); max-width: 52ch; margin-bottom: 2rem; }
+
+/* BUTTONS */
+.btn { display: inline-block; padding: .9rem 1.7rem; font-weight: 500; border: 1px solid var(--accent);
+  transition: background var(--speed), color var(--speed), transform var(--speed); }
+.btn--solid { background: var(--accent); color: #0A0A0A; }
+.btn--solid:hover { background: transparent; color: var(--accent); transform: translateY(-3px); }
+.btn--line { border-color: var(--line); }
+.btn--line:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+.btn--lg { padding: 1.2rem 2.6rem; font-size: 1.2rem; }
+
+/* ==============================
+   4. NAVIGATION
+================================= */
+.nav { position: fixed; inset: 0 0 auto; height: var(--nav-h); z-index: 50; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 var(--pad); background: rgba(10,10,10,.82); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line); }
+.logo { font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; }
+.logo span { color: var(--accent); }
+.nav__links { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); }
+.nav__links a:not(.btn) { position: relative; color: var(--muted); transition: color var(--speed); }
+.nav__links a:not(.btn)::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--speed); }   /* animated underline */
+.nav__links a:not(.btn):hover { color: var(--text); }
+.nav__links a:not(.btn):hover::after { transform: scaleX(1); }
+.nav__cta { padding: .55rem 1.2rem; }
+.nav__check, .nav__burger { display: none; }
+
+/* ==============================
+   5. HERO
+================================= */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: calc(var(--nav-h) + 2rem) var(--pad) 6rem; overflow: hidden; }
+/* CHANGE IMAGE SIZE AND POSITION HERE */
+.hero__bg { position: absolute; inset: 0; object-position: center 40%; opacity: .45; animation: drift 24s ease-in-out infinite alternate; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 4%, transparent 60%), linear-gradient(90deg, rgba(10,10,10,.8), transparent 70%); }
+.hero__content { position: relative; z-index: 1; max-width: var(--max); width: 100%; margin: 0 auto; }
+.hero__name { color: var(--accent); margin-bottom: 1.2rem; animation: rise var(--reveal) .2s both; }
+.hero__title { font-size: var(--fs-hero); font-weight: 700; text-transform: uppercase; margin-bottom: 1.8rem; }
+.hero__title span { display: block; overflow: hidden; animation: rise var(--reveal) cubic-bezier(.2,.7,.2,1) both; }   /* line-by-line text reveal */
+.hero__title span:nth-child(2) { animation-delay: .25s; }
+.hero__title span:nth-child(3) { animation-delay: .5s; }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--accent); }
+.hero__sub { max-width: 46ch; color: var(--muted); font-size: 1.2em; margin-bottom: 2rem; animation: rise var(--reveal) .8s both; }
+.hero__btns { display: flex; flex-wrap: wrap; gap: 1rem; animation: rise var(--reveal) 1s both; }
+.scroll { position: absolute; z-index: 2; right: var(--pad); bottom: 2rem; width: 26px; height: 44px; border: 2px solid var(--muted); border-radius: 14px; }
+.scroll span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; background: var(--accent); animation: wheel 1.8s infinite; }
+
+/* ==============================
+   6. ABOUT
+================================= */
+.about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about__media { aspect-ratio: 4/5; position: relative; }
+.about__media::before { content: ""; position: absolute; inset: 1.5rem -1.5rem -1.5rem 1.5rem; border: 2px solid var(--accent); z-index: -1; animation: float 6s ease-in-out infinite; }
+.about__text p { color: var(--muted); margin-bottom: 1.2rem; max-width: 56ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.stats dt { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 700; color: var(--accent); line-height: 1; }
+.stats dd { color: var(--muted); font-size: .9rem; }
+
+/* ==============================
+   7. SERVICES
+================================= */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.service { padding: 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; transition: background var(--speed); }
+.service::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--speed); }
+.service:hover { background: var(--bg-2); }
+.service:hover::before { transform: scaleX(1); }
+.service__icon { display: block; font-size: 2rem; color: var(--accent); margin-bottom: 3rem; transition: transform var(--speed); }
+.service:hover .service__icon { transform: translateY(-6px) rotate(8deg); }
+.service h3 { font-size: 1.35rem; margin-bottom: .6rem; }
+.service p { color: var(--muted); font-size: .95rem; }
+
+/* ==============================
+   8. PORTFOLIO
+   CSS-only filter: radio button id (f-photo) shows items with data-cat="photo".
+   TO ADD A CATEGORY: add a radio + label in HTML and one pair of rules below.
+================================= */
+.portfolio input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.tabs label { padding: .5rem 1.1rem; border: 1px solid var(--line); color: var(--muted); cursor: pointer; transition: all var(--speed); }
+.tabs label:hover { color: var(--text); border-color: var(--text); }
+#f-all:checked ~ .tabs [for=f-all], #f-photo:checked ~ .tabs [for=f-photo], #f-video:checked ~ .tabs [for=f-video],
+#f-design:checked ~ .tabs [for=f-design], #f-edit:checked ~ .tabs [for=f-edit], #f-blender:checked ~ .tabs [for=f-blender],
+#f-web:checked ~ .tabs [for=f-web] { background: var(--accent); border-color: var(--accent); color: #0A0A0A; }
+#f-photo:checked ~ .grid .item:not([data-cat=photo]), #f-video:checked ~ .grid .item:not([data-cat=video]),
+#f-design:checked ~ .grid .item:not([data-cat=design]), #f-edit:checked ~ .grid .item:not([data-cat=edit]),
+#f-blender:checked ~ .grid .item:not([data-cat=blender]), #f-web:checked ~ .grid .item:not([data-cat=web]) { display: none; }
+.portfolio input:focus-visible ~ .tabs { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+/* ==============================
+   8b. PORTFOLIO SUB-CATEGORIES
+   A second row of tabs appears under Photography and Graphic Design (posters).
+   TO ADD A SUB-CATEGORY: add a radio + label in index.html, then add one line
+   to the "active" list and one to the "hide" list below (copy an existing line).
+================================= */
+.tabs--sub { display: none; margin: -.75rem 0 2rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+.tabs--sub label { padding: .35rem .9rem; font-size: .9rem; }
+#f-photo:checked ~ .tabs--photo, #f-design:checked ~ .tabs--design { display: flex; }
+
+/* active sub-tab */
+#f-photo:checked ~ #p-all:checked ~ .tabs--photo [for=p-all],
+#f-photo:checked ~ #p-weddings:checked ~ .tabs--photo [for=p-weddings],
+#f-photo:checked ~ #p-photoshoots:checked ~ .tabs--photo [for=p-photoshoots],
+#f-photo:checked ~ #p-products:checked ~ .tabs--photo [for=p-products],
+#f-photo:checked ~ #p-sports:checked ~ .tabs--photo [for=p-sports],
+#f-photo:checked ~ #p-bts:checked ~ .tabs--photo [for=p-bts],
+#f-design:checked ~ #d-all:checked ~ .tabs--design [for=d-all],
+#f-design:checked ~ #d-holidays:checked ~ .tabs--design [for=d-holidays],
+#f-design:checked ~ #d-products:checked ~ .tabs--design [for=d-products],
+#f-design:checked ~ #d-buildings:checked ~ .tabs--design [for=d-buildings],
+#f-design:checked ~ #d-recruitment:checked ~ .tabs--design [for=d-recruitment],
+#f-design:checked ~ #d-hospitals:checked ~ .tabs--design [for=d-hospitals] { background: rgba(200,255,0,.12); border-color: var(--accent); color: var(--accent); }
+
+/* hide items that are not in the chosen sub-category */
+#f-photo:checked ~ #p-weddings:checked ~ .grid .item:not([data-sub=weddings]),
+#f-photo:checked ~ #p-photoshoots:checked ~ .grid .item:not([data-sub=photoshoots]),
+#f-photo:checked ~ #p-products:checked ~ .grid .item:not([data-sub=products]),
+#f-photo:checked ~ #p-sports:checked ~ .grid .item:not([data-sub=sports]),
+#f-photo:checked ~ #p-bts:checked ~ .grid .item:not([data-sub=bts]),
+#f-design:checked ~ #d-holidays:checked ~ .grid .item:not([data-sub=holidays]),
+#f-design:checked ~ #d-products:checked ~ .grid .item:not([data-sub=products]),
+#f-design:checked ~ #d-buildings:checked ~ .grid .item:not([data-sub=buildings]),
+#f-design:checked ~ #d-recruitment:checked ~ .grid .item:not([data-sub=recruitment]),
+#f-design:checked ~ #d-hospitals:checked ~ .grid .item:not([data-sub=hospitals]) { display: none; }
+
+/* CHANGE GALLERY TILE SIZE HERE (row height = 280px) */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 280px; grid-auto-flow: dense; gap: 1rem; }
+.item { position: relative; overflow: hidden; background: var(--bg-2); }
+.item.big { grid-column: span 2; grid-row: span 2; }
+.item.tall { grid-row: span 2; }
+.item img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }   /* image zoom */
+.item:hover img { transform: scale(1.08); }
+.item__info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.4rem;
+  background: linear-gradient(to top, rgba(10,10,10,.92), rgba(10,10,10,.1) 70%); transform: translateY(35%); opacity: 0; transition: all var(--speed); }
+.item:hover .item__info, .item:focus-within .item__info { transform: none; opacity: 1; }   /* hover overlay */
+.item__info h3 { font-size: 1.4rem; }
+.item__info small { color: var(--accent); margin-bottom: .4rem; }
+.item__info p { color: var(--muted); font-size: .9rem; }
+
+/* ==============================
+   9. SHOWREEL (16:9)
+================================= */
+.reel { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--bg-2); }
+.reel img { opacity: .7; transition: transform 1.2s, opacity var(--speed); }
+.reel:hover img { transform: scale(1.04); opacity: .9; }
+.reel__play { position: absolute; top: 50%; left: 50%; width: clamp(70px, 10vw, 120px); aspect-ratio: 1; margin: calc(clamp(70px, 10vw, 120px) / -2) 0 0 calc(clamp(70px, 10vw, 120px) / -2);
+  border-radius: 50%; background: var(--accent); animation: pulse 2.2s infinite; }
+.reel__play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #0A0A0A; }
+
+/* ==============================
+   10. SKILLS
+   Bar length is set in the HTML: style="--lvl:90%"
+================================= */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem 3rem; }
+.group h3 { font-size: 1.2rem; margin-bottom: 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+.skill { position: relative; padding-bottom: .9rem; margin-bottom: .9rem; color: var(--muted); }
+.skill::before, .skill::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; }
+.skill::before { width: 100%; background: var(--bg-2); }
+.skill::after { width: var(--lvl); background: var(--accent); transform-origin: left; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+
+/* ==============================
+   11. PROCESS (numbered because it is a real sequence)
+================================= */
+.process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; position: relative; }
+.process::before { content: ""; position: absolute; top: 1.1rem; left: 0; height: 2px; width: 100%; background: var(--line); }
+.process li { position: relative; padding-top: 3.2rem; }
+.process li::before { content: ""; position: absolute; top: .65rem; left: 0; width: 1rem; height: 1rem; background: var(--accent); animation: pulse 3s infinite; }
+.process b { position: absolute; top: 0; right: 0; color: var(--muted); font-weight: 400; font-size: .85rem; }
+.process h3 { font-size: 1.5rem; margin-bottom: .4rem; }
+.process p { color: var(--muted); font-size: .95rem; }
+
+/* ==============================
+   12. TESTIMONIALS (sample content: replace in HTML)
+================================= */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+blockquote { background: var(--bg-2); padding: 2rem; border-left: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; transition: transform var(--speed); }
+blockquote:hover { transform: translateY(-6px); }
+blockquote footer { display: flex; align-items: center; gap: 1rem; }
+blockquote footer img { width: 52px; height: 52px; border-radius: 50%; }
+cite { font-style: normal; font-weight: 500; }
+cite small { color: var(--muted); font-weight: 400; }
+
+/* ==============================
+   13. CONTACT
+================================= */
+.contact { padding-bottom: var(--gap); }
+.contact__list { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: 2.5rem 0 1.5rem; font-size: 1.25rem; }
+.contact__list a:hover, .social a:hover { color: var(--accent); }
+.social { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; color: var(--muted); }
+.social a { border-bottom: 1px solid var(--line); transition: color var(--speed); }
+
+/* ==============================
+   14. FOOTER
+================================= */
+.footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; padding: 3rem var(--pad) 2rem; background: var(--bg-2); border-top: 1px solid var(--line); }
+.footer p, .footer a { color: var(--muted); }
+.footer .logo { color: var(--text); }
+.footer nav { display: flex; flex-direction: column; gap: .4rem; }
+.footer a:hover { color: var(--accent); }
+.footer__legal { grid-column: 1 / -1; font-size: .85rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+/* ==============================
+   15. RESPONSIVE DESIGN
+   Breakpoints: 900px (tablet) and 600px (phone). Edit as needed.
+================================= */
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+  .about__media { max-width: 420px; }
+  .process { grid-template-columns: 1fr; }
+  .process::before { left: .45rem; top: 0; width: 2px; height: 100%; }
+  .process li { padding: 0 0 1rem 2.5rem; }
+  .process li::before { top: .35rem; }
+  .process b { top: .2rem; right: auto; left: 2.5rem; display: none; }
+  .footer { grid-template-columns: 1fr 1fr; }
+  .footer > div { grid-column: 1 / -1; }
+  /* mobile menu (CSS-only checkbox) */
+  .nav__burger { display: grid; gap: 5px; cursor: pointer; padding: .5rem; z-index: 2; }
+  .nav__burger i { width: 26px; height: 2px; background: var(--text); transition: transform var(--speed), opacity var(--speed); }
+  .nav__check { display: block; position: absolute; opacity: 0; right: var(--pad); width: 40px; height: 40px; z-index: 3; cursor: pointer; }
+  .nav__check:checked + .nav__burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav__check:checked + .nav__burger i:nth-child(2) { opacity: 0; }
+  .nav__check:checked + .nav__burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav__links { position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1.2rem;
+    padding: 1.5rem var(--pad); background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+  .nav__check:checked ~ .nav__links { display: flex; }
+}
+@media (max-width: 600px) {
+  .item.big { grid-column: span 1; }
+  .grid { grid-auto-rows: 240px; }
+  .scroll { display: none; }
+  .footer { grid-template-columns: 1fr; }
+}
+
+/* ==============================
+   16. ANIMATIONS
+   Speeds are set by --speed and --reveal at the top of this file.
+================================= */
+@keyframes rise { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drift { to { transform: scale(1.12) translateX(-2%); } }
+@keyframes float { 50% { transform: translate(8px, -10px); } }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 14px rgba(200,255,0,0); } 0% { box-shadow: 0 0 0 0 rgba(200,255,0,.45); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* Scroll-driven reveals: only in browsers that support them; others just show content normally */
+@supports (animation-timeline: view()) {
+  .about__text, .service, .item, .reel, .group, .process li, blockquote, .contact > * {
+    animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+  }
+  .skill::after { animation-timeline: view(); animation-range: entry 0% entry 60%; animation-duration: auto; }
+}
+
+/* Accessibility: turn off motion for people who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ==============================
+   17. PORTFOLIO FULL-SCREEN VIEWER (CSS-only, uses :target)
+   Click a tile -> it expands to full screen. "Close" returns to the grid.
+   CHANGE VIEWER BACKGROUND DARKNESS: edit the rgba() value below.
+================================= */
+.item__link { position: absolute; inset: 0; z-index: 2; cursor: zoom-in; }
+.item__close { display: none; }
+.item:target { position: fixed; inset: 0; z-index: 100; grid-column: auto; grid-row: auto; background: rgba(10,10,10,.97); animation: none; }
+.item:target img { object-fit: contain; padding: 4.5rem var(--pad) 8rem; transform: none; }
+.item:target .item__link { display: none; }
+.item:target .item__info { inset: auto 0 0 0; padding: 1.5rem var(--pad) 2rem; background: none; opacity: 1; transform: none; max-width: 70ch; }
+.item:target .item__close { display: block; position: absolute; top: 1.2rem; right: var(--pad); z-index: 3; padding: .6rem 1.2rem; background: var(--accent); color: #0A0A0A; font-weight: 500; }
+.item:target .item__close:hover { background: var(--text); }
+
+/* ==============================
+   18. EXTRA ANIMATIONS
+   Each block says what it does and which value to edit.
+================================= */
+:root { --ticker-speed: 32s; }   /* EDIT TICKER SPEED HERE (smaller = faster) */
+
+/* --- 18a. Intro curtain: two panels sweep up when the page loads (never blocks clicks) --- */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; animation: curtain 1s cubic-bezier(.77,0,.18,1) both; }
+body::after { background: var(--accent); animation-delay: .1s; }   /* accent panel */
+body::before { background: var(--bg); animation-delay: .4s; }      /* dark panel */
+/* Hero text waits for the curtain (EDIT these delays if you change the curtain timing) */
+.hero__name { animation-delay: 1.1s; }
+.hero__title span:nth-child(1) { animation-delay: 1.1s; }
+.hero__title span:nth-child(2) { animation-delay: 1.3s; }
+.hero__title span:nth-child(3) { animation-delay: 1.5s; }
+.hero__sub { animation-delay: 1.7s; }
+.hero__btns { animation-delay: 1.9s; }
+
+/* --- 18b. Floating rotating ring in the hero --- */
+.hero::before { content: ""; position: absolute; z-index: 1; right: 8%; top: 20%; width: clamp(160px, 26vw, 380px); aspect-ratio: 1;
+  border: 1px dashed var(--accent); border-radius: 50%; opacity: .35; animation: spin 40s linear infinite; }
+
+/* --- 18c. Services ticker --- */
+.marquee { overflow: hidden; margin-top: -1px; padding: 1.1rem 0; background: var(--bg-2); border-block: 1px solid var(--line); white-space: nowrap; }
+.marquee__track { display: flex; width: max-content; animation: scrollx var(--ticker-speed) linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; flex-shrink: 0; }
+.marquee__group span { font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 700; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--muted); padding-right: 1.5rem; transition: color var(--speed); }
+.marquee__group span::after { content: "\2726"; color: var(--accent); -webkit-text-stroke: 0; margin-left: 1.5rem; }
+.marquee__group span:hover { color: var(--accent); }
+
+/* --- 18d. Button shine sweep on hover + glowing main call-to-action --- */
+.btn { position: relative; overflow: hidden; }
+.btn--solid::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; transform: skewX(-20deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); }
+.btn--solid:hover::after { animation: shine .8s; }
+.btn--lg { animation: pulse 2.6s infinite; }
+
+/* --- 18e. Gallery: tiles start muted and bloom into full color on hover --- */
+.item img { filter: grayscale(.8) brightness(.85); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.item:hover img, .item:focus-within img, .item:target img { filter: none; }
+.item::after { content: "+"; position: absolute; top: 1rem; right: 1rem; z-index: 1; width: 2.2rem; height: 2.2rem; display: grid; place-items: center;
+  background: var(--accent); color: #0A0A0A; font-weight: 700; transform: scale(0) rotate(-90deg); transition: transform var(--speed); }
+.item:hover::after { transform: none; }
+.item:target::after { display: none; }
+
+/* --- 18f. Showreel: spinning dashed ring around the play button --- */
+.reel__play::before { content: ""; position: absolute; inset: -16px; border: 2px dashed var(--accent); border-radius: 50%; animation: spin 14s linear infinite; }
+
+/* --- 18g. Section heading underline (grows when the heading scrolls into view) --- */
+.h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1.2rem; background: var(--accent); transform-origin: left; }
+
+/* --- 18h. Keyframes --- */
+@keyframes curtain { to { transform: translateY(-100%); } }
+@keyframes scrollx { to { transform: translateX(-50%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shine { to { left: 160%; } }
+@keyframes progress { to { transform: scaleX(1); } }
+@keyframes heroOut { to { opacity: 0; transform: translateY(-60px); } }
+@keyframes clipin { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes drawx { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes drawy { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ulgrow { from { transform: scaleX(0); } }
+@keyframes fillin { from { color: transparent; } to { color: var(--text); } }
+
+/* --- 18i. Scroll-driven effects (only where the browser supports them) --- */
+@supports (animation-timeline: view()) {
+  /* Gold progress bar under the navigation grows as you scroll the page */
+  .nav::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left; animation: progress linear both; animation-timeline: scroll(root); }
+  /* Hero text drifts up and fades as you scroll away */
+  .hero__content { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  /* Profile photo is unveiled from top to bottom */
+  .about__media img { animation: clipin linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  /* Process timeline line draws itself */
+  .process::before { animation: drawx linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  /* Heading underlines grow in */
+  .h2::after { animation: ulgrow linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
+  /* Big contact headline fills from outline to solid white */
+  .contact .h2--xl { -webkit-text-stroke: 2px var(--accent); animation: fillin linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+}
+@media (max-width: 900px) { .process::before { animation-name: drawy; } }
+@media (max-width: 600px) { .hero::before { display: none; } }
+
+/* Reduced motion: also hide the intro curtain so nothing covers the page */
+@media (prefers-reduced-motion: reduce) { body::before, body::after { display: none; } .marquee__track { transform: none; } }
+
+/* ==============================
+   19. MORE SCROLL ANIMATIONS
+   All of these run as you scroll (CSS scroll-driven animations).
+   Browsers without support simply show the normal page, nothing breaks.
+   CHANGE HOW EARLY/LATE AN EFFECT STARTS: edit its "animation-range" value
+   (entry 0% = starts as it enters the screen, cover 50% = finishes mid-screen).
+================================= */
+@keyframes slideL { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+@keyframes slideR { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+@keyframes tilt   { from { opacity: 0; transform: translateY(60px) rotate(-5deg); } to { opacity: 1; transform: none; } }
+@keyframes zoomin { from { opacity: .2; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes parx   { from { translate: 0 -7%; } to { translate: 0 7%; } }       /* image parallax */
+@keyframes heroPar { to { translate: 0 10%; } }
+@keyframes dotin  { from { scale: 0; } to { scale: 1; } }
+@keyframes statin { from { opacity: 0; transform: translateY(30px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes ringscroll { to { rotate: 200deg; translate: 0 25vh; } }
+@keyframes navglow { to { box-shadow: 0 12px 40px rgba(0,0,0,.6); background: rgba(10,10,10,.96); } }
+
+@supports (animation-timeline: view()) {
+
+  /* Navigation bar gets a shadow and a darker background once you start scrolling */
+  .nav { animation: navglow linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
+
+  /* Hero: background moves slower than the page (parallax); the ring spins as you scroll */
+  .hero__bg { scale: 1.25; animation: drift 24s ease-in-out infinite alternate, heroPar linear both;
+    animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+  .hero::before { animation: spin 40s linear infinite, ringscroll linear both;
+    animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+
+  /* Section headings slide in from the left */
+  .h2 { animation: slideL linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+  /* About: photo slides in from the left, text from the right, numbers pop */
+  .about__media { animation: slideL linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .about__text { animation: slideR linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .stats div { animation: statin linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; transform-origin: left bottom; }
+
+  /* Services: odd cards slide from the left, even cards from the right */
+  .service:nth-child(odd)  { animation: slideL linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .service:nth-child(even) { animation: slideR linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+  /* Portfolio: every image drifts inside its tile while you scroll (parallax) */
+  .item img { scale: 1.2; animation: parx linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .item:target img { scale: 1; animation: none; translate: none; }
+
+  /* Showreel zooms up to full size as it arrives */
+  .reel { animation: zoomin linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+
+  /* Skills groups rise in; bars already grow (section 10) */
+  .group { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+
+  /* Process: dots pop in one by one, text fades up */
+  .process li::before { animation: pulse 3s infinite, dotin linear both; animation-timeline: auto, view(); animation-range: normal, entry 0% entry 80%; }
+  .process li { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+  /* Testimonials fly in with a slight tilt, alternating direction */
+  blockquote:nth-child(odd)  { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  blockquote:nth-child(even) { animation: slideR linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+  /* Footer rises into place */
+  .footer { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+
+/* On phones, side-slides become smaller so nothing causes sideways scrolling */
+@media (max-width: 600px) {
+  @keyframes slideL { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+  @keyframes slideR { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+}
+
+
+/* ==============================
+   19. ALL PROJECTS COVERS + EVENTS PAGE
+   "All Projects" shows one cover per category; the full grid shows when a category is chosen.
+================================= */
+.covers { display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 380px; gap: 1rem; }
+#f-all:checked ~ .covers { display: grid; }
+#f-all:checked ~ .grid { display: none; }
+.cover { position: relative; overflow: hidden; background: var(--bg-2); cursor: pointer; }
+.cover img { filter: grayscale(.8) brightness(.85); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.cover:hover img, .cover:focus-within img { transform: scale(1.08); filter: none; }
+.cover__info { position: absolute; inset: auto 0 0 0; display: flex; flex-direction: column; gap: .3rem; padding: 1.4rem;
+  background: linear-gradient(transparent, rgba(10,10,10,.9)); }
+.cover__info h3 { font-size: 1.5rem; }
+.cover__info small { color: var(--accent); }
+.tabs--sub .tab-link { padding: .35rem .9rem; font-size: .9rem; border: 1px solid var(--line); color: var(--muted); transition: all var(--speed); }
+.tabs--sub .tab-link:hover { color: var(--accent); border-color: var(--accent); }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.page-head .h2 { margin-bottom: 0; }
+.page-head + .grid { margin-bottom: 2rem; }
+.page-top { padding-top: calc(var(--nav-h) + 2rem); }
+
+/* ==============================
+   20. LIMIT "ALL PHOTOS" / "ALL POSTERS" TO 8 + SQUARE POSTERS
+   The small script at the bottom of index.html marks items after the 8th with .is-extra.
+   CHANGE THE LIMIT: edit LIMIT in that script.
+================================= */
+#f-photo:checked ~ #p-all:checked ~ .grid .item.is-extra,
+#f-design:checked ~ #d-all:checked ~ .grid .item.is-extra { display: none; }
+
+/* Graphic Design: every tile is a square */
+#f-design:checked ~ .grid { grid-auto-rows: auto; }
+#f-design:checked ~ .grid .item { aspect-ratio: 1 / 1; grid-row: span 1; grid-column: span 1; }
+#f-design:checked ~ .grid .item:target { aspect-ratio: auto; }
+
+/* Sub-category pages for Graphic Design: square tiles */
+.grid--square { grid-auto-rows: auto; }
+.grid--square .item { aspect-ratio: 1 / 1; grid-row: span 1; grid-column: span 1; }
+.grid--square .item:target { aspect-ratio: auto; }
+
+
+/* Video Responsive */
+.item__video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #000;
+}
+
+/* Item container */
+.item {
+  overflow: hidden;
+}
+
+/* Responsive video modal */
+.item:target {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100%;
+  max-height: 100vh;
+}
+
+/* Desktop & Laptop */
+@media (min-width: 768px) {
+  .item:target {
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .item:target {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .item__video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
